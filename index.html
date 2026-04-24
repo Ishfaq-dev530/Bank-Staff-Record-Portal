@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK Bank - Staff Management</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .container { max-width: 850px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        header { border-bottom: 3px solid #004a99; margin-bottom: 25px; padding-bottom: 10px; color: #004a99; text-align: center; }
+        .form-section { background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { background-color: #004a99; color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background-color: #003366; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid #ddd; }
+        th { background-color: #004a99; color: white; }
+        .delete-btn { color: #ff4d4d; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>RK Bank Staff Portal</h1>
+    </header>
+
+    <div class="form-section">
+        <h3>Add New Employee Record</h3>
+        <div class="form-group">
+            <label>Employee ID</label>
+            <input type="text" id="empId" placeholder="e.g. RK-101">
+        </div>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="staffName" placeholder="Enter name">
+        </div>
+        <div class="form-group">
+            <label>Designation</label>
+            <select id="designation">
+                <option value="Branch Manager">Branch Manager</option>
+                <option value="Cashier">Cashier</option>
+                <option value="Relationship Manager">Relationship Manager</option>
+                <option value="Operation Head">Operation Head</option>
+                <option value="Branch Service Officer">Branch Service Officer</option>
+            </select>
+        </div>
+        <button onclick="addStaff()">Save Record</button>
+    </div>
+
+    <h3>Active Staff List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="staffTableBody">
+            <!-- Records will appear here -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function addStaff() {
+        const id = document.getElementById('empId').value;
+        const name = document.getElementById('staffName').value;
+        const job = document.getElementById('designation').value;
+
+        if(!id || !name) {
+            alert("Please fill all the details!");
+            return;
+        }
+
+        const table = document.getElementById('staffTableBody');
+        const row = table.insertRow();
+        
+        row.innerHTML = `
+            <td>${id}</td>
+            <td>${name}</td>
+            <td>${job}</td>
+            <td><span class="delete-btn" onclick="this.parentElement.parentElement.remove()">Remove</span></td>
+        `;
+
+        // Reset inputs
+        document.getElementById('empId').value = '';
+        document.getElementById('staffName').value = '';
+    }
+</script>
+
+</body>
+</html>
